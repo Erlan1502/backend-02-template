@@ -6,44 +6,34 @@ const server = http.createServer((request, response) => {
 
     if (url === '/?users') {
         try {
-            response.statusCode = 200;
-            response.statusMessage = "OK";
-            response.header = 'Content-Type: application/json';
-            response.write(getUsers());
-            response.end();
+            response.writeHead(200, "OK", { 'Content-Type': 'application/json' });
+            response.end(getUsers());
         } catch (error) {
-            response.statusCode = 500;
-            response.statusMessage = "ERROR";
+            response.writeHead(500, "ERROR", { 'Content-Type': 'text/plain' });
             response.end('Internal Server Error');
         }
         return;
     }
 
     if (url.startsWith('/?hello=')) {
-        const name = url.substring('/?hello='.length); // для наглядности, можно было просто "8", позже надо попробовать с URLSearchParams
+        const name = url.substring('/?hello='.length);
         if (name) {
-            response.statusCode = 200;
-            response.statusMessage = "OK";
-            response.header = 'Content-Type: text/plain';
+            response.writeHead(200, "OK", { 'Content-Type': 'text/plain' });
             response.end(`Hello, ${name}.`);
         } else {
-            response.statusCode = 400;
-            response.statusMessage = "ERROR";
-            response.header = 'Content-Type: text/plain';
+            response.writeHead(400, "ERROR", { 'Content-Type': 'text/plain' });
             response.end('Enter a name');
         }
         return;
     }
 
     if (url === '/') {
-        response.statusCode = 200;
-        response.statusMessage = "OK";
-        response.header = 'Content-Type: text/plain';
+        response.writeHead(200, "OK", { 'Content-Type': 'text/plain' });
         response.end('Hello, World!');
         return;
     }
     
-    response.statusCode = 500;
+    response.writeHead(500);
     response.end();
 });
 
